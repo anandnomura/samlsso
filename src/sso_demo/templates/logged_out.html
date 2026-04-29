@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Signed Out</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4efe7;
+        --card: #fffdf8;
+        --ink: #1f2933;
+        --accent: #a14924;
+        --accent-soft: #f7d8c8;
+        --border: #e7d7c9;
+      }
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background:
+          radial-gradient(circle at top left, #fff4d9 0, transparent 32%),
+          radial-gradient(circle at bottom right, #f6d0b8 0, transparent 28%),
+          var(--bg);
+        color: var(--ink);
+      }
+      main {
+        max-width: 760px;
+        margin: 64px auto;
+        padding: 0 20px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 18px 50px rgba(76, 46, 32, 0.08);
+      }
+      .pill {
+        display: inline-block;
+        margin-bottom: 16px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+      }
+      .button {
+        text-decoration: none;
+        padding: 12px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+      }
+      .button.primary {
+        background: var(--accent);
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <span class="pill">Signed Out</span>
+        <h1>You have been signed out</h1>
+        <p>Your local Flask session has been cleared.</p>
+        <p>For this demo, logout is handled locally so you always land back on a clean page instead of getting stuck in a SAML single logout loop.</p>
+        <div class="actions">
+          <a class="button primary" href="{{ url_for('login') }}">Sign in again</a>
+          <a class="button" href="{{ url_for('index') }}">Return to home</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

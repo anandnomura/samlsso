@@ -1,0 +1,16 @@
+services:
+  idp:
+    image: docker.io/cirrusid/simplesamlphp:v2.4.4.20251208T231339
+    container_name: sso-demo-idp
+    ports:
+      - "8080:443"
+    environment:
+      SSP_ADMIN_PASSWORD: "adminpass"
+      SSP_SECRET_SALT: "local-demo-secret-salt"
+      SSP_ENABLE_IDP: "true"
+    volumes:
+      - ./idp/cert:/var/simplesamlphp/cert:ro
+      - ./idp/config/authsources.php:/var/simplesamlphp/config/authsources.php:ro
+      - ./idp/config/config-override.php:/var/simplesamlphp/config/config-override.php:ro
+      - ./idp/metadata/saml20-idp-hosted.php:/var/simplesamlphp/metadata/saml20-idp-hosted.php:ro
+      - ./idp/metadata/saml20-sp-remote.php:/var/simplesamlphp/metadata/saml20-sp-remote.php:ro

@@ -1,0 +1,11 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+app.stdout.log
+app.stderr.log
+.demo-app.pid
+certs/*
+!certs/README.md
+idp/cert/*.crt
+idp/cert/*.pem

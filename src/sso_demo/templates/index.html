@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAML SSO Demo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f4ee;
+        --card: #fffdfa;
+        --ink: #1f1c18;
+        --border: #e1d9cc;
+        --shadow: 0 10px 28px rgba(53, 44, 32, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      main {
+        max-width: 1540px;
+        margin: 24px auto 40px;
+        padding: 0 20px;
+      }
+      .shell-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .noscript-fallback {
+        margin: 20px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+      }
+      #react-root {
+        min-height: 720px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="shell-card">
+        <div id="react-root"></div>
+        <noscript>
+          <div class="noscript-fallback">
+            {% if user %}
+              <p><strong>Signed in as {{ summary.display_name }}</strong></p>
+              <p>{{ summary.email }} · {{ summary.persona }}</p>
+              <p><a href="{{ url_for('logout') }}">Sign out</a></p>
+              <p>Raw SAML attributes are available when JavaScript is enabled.</p>
+            {% else %}
+              <p>You are currently signed out.</p>
+              <p><a href="{{ url_for('login') }}">Sign in with SAML</a></p>
+              <p><a href="{{ url_for('metadata') }}">View SP metadata</a></p>
+            {% endif %}
+          </div>
+        </noscript>
+      </section>
+    </main>
+
+    <script id="saml-bootstrap" type="application/json">
+      {{ {
+        "user": user,
+        "name_id": name_id,
+        "summary": summary,
+        "dashboard": dashboard,
+        "saml_story": saml_story,
+        "animate_flow": animate_flow,
+        "urls": {
+          "login": url_for("login"),
+          "logout": url_for("logout"),
+          "metadata": url_for("metadata")
+        }
+      } | tojson }}
+    </script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel" src="{{ url_for('static', filename='saml_explainer.jsx', v='handshake-ui-6') }}"></script>
+  </body>
+</html>
